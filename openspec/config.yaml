@@ -1,0 +1,32 @@
+# openspec/config.yaml
+schema: spec-driven
+
+context: |
+  Tech stack: Next.js 16.2.9, React 19.2.4, TypeScript 5, Tailwind CSS v4
+  Architecture: Next.js App Router (app/ directory), bundler module resolution
+  Testing: No test runner configured (strict_tdd disabled)
+  Style: ESLint 9 with eslint-config-next (core-web-vitals + typescript), no formatter
+  TypeScript strict: true, path alias @/* -> ./*
+
+rules:
+  proposal:
+    - Include rollback plan for risky changes
+  specs:
+    - Use Given/When/Then for scenarios
+    - Use RFC 2119 keywords (MUST, SHALL, SHOULD, MAY)
+  design:
+    - Include sequence diagrams for complex flows
+    - Document architecture decisions with rationale
+  tasks:
+    - Group by phase, use hierarchical numbering
+    - Keep tasks completable in one session
+  apply:
+    - Follow existing code patterns
+    tdd: false
+    test_command: ""
+  verify:
+    test_command: ""
+    build_command: "next build"
+    coverage_threshold: 0
+  archive:
+    - Warn before merging destructive deltas
